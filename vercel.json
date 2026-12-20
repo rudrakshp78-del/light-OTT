@@ -4,6 +4,7 @@
     "frontend": {
       "root": "client",
       "framework": "create-react-app",
+      "installCommand": "npm install --legacy-peer-deps",
       "buildCommand": "npm run build",
       "outputDirectory": "build",
       "rewrites": [
