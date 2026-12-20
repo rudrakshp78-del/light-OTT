@@ -1,0 +1,282 @@
+@use "../../app.scss" as *;
+
+.featured {
+  height: 82vh;
+  min-height: 520px;
+  max-height: 820px;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-surface);
+
+  @include mobile {
+    height: 70vh;
+    min-height: 460px;
+  }
+
+  &.loading {
+    background: linear-gradient(90deg, #0b0e15 25%, #131826 50%, #0b0e15 75%);
+    background-size: 200% 100%;
+    animation: lightShimmer 1.8s infinite linear;
+  }
+
+  .category {
+    position: absolute;
+    top: 90px;
+    left: 50px;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    @include mobile {
+      top: 76px;
+      left: 18px;
+    }
+
+    span {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+
+      @include mobile {
+        font-size: 22px;
+      }
+    }
+
+    select {
+      cursor: pointer;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 999px;
+      padding: 7px 14px;
+      @include glass(0.75, 12px);
+      transition: border-color 0.2s ease;
+
+      &:hover,
+      &:focus {
+        border-color: var(--accent-amber);
+        outline: none;
+      }
+
+      option {
+        background: #0e1118;
+        color: var(--text-primary);
+      }
+    }
+  }
+
+  .backdrop {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.92);
+  }
+
+  .heroGradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        rgba(6, 7, 10, 0.88) 0%,
+        rgba(6, 7, 10, 0.48) 42%,
+        rgba(6, 7, 10, 0.08) 78%
+      ),
+      linear-gradient(
+        to top,
+        var(--bg-base) 0%,
+        rgba(6, 7, 10, 0.35) 28%,
+        rgba(6, 7, 10, 0.05) 65%
+      );
+    pointer-events: none;
+  }
+
+  .info {
+    position: absolute;
+    left: 50px;
+    bottom: 110px;
+    max-width: 560px;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: fadeInUp 0.5s ease both;
+
+    @include tablet {
+      max-width: 480px;
+    }
+
+    @include mobile {
+      left: 18px;
+      right: 18px;
+      bottom: 64px;
+      max-width: none;
+    }
+
+    .titleLogo {
+      max-width: 380px;
+      max-height: 120px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      object-position: left bottom;
+
+      @include mobile {
+        max-width: 240px;
+        max-height: 80px;
+      }
+    }
+
+    .titleText {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.2vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.7);
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #e2e8f0;
+      font-weight: 500;
+
+      .pill {
+        padding: 3px 9px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        border: 1px solid var(--border-strong);
+        background: rgba(12, 15, 22, 0.6);
+
+        &.accent {
+          background: rgba(255, 170, 59, 0.16);
+          border-color: rgba(255, 170, 59, 0.4);
+          color: #fde68a;
+        }
+
+        &.genre {
+          background: rgba(56, 189, 248, 0.14);
+          border-color: rgba(56, 189, 248, 0.32);
+          color: #bae6fd;
+        }
+      }
+    }
+
+    .desc {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #d6dce6;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+
+      @include mobile {
+        font-size: 14px;
+        -webkit-line-clamp: 2;
+      }
+    }
+
+    .buttons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 4px;
+
+      button {
+        height: 44px;
+        padding: 0 24px;
+        border: none;
+        border-radius: var(--radius-sm);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+
+        &:hover {
+          transform: translateY(-1px);
+        }
+
+        &.play {
+          background: var(--accent-gradient);
+          color: #090b10;
+
+          &:hover {
+            box-shadow: 0 8px 24px rgba(255, 170, 59, 0.36);
+          }
+        }
+
+        &.more {
+          @include glass(0.62, 12px);
+          color: var(--text-primary);
+
+          &:hover {
+            background: rgba(255, 255, 255, 0.16);
+          }
+
+          .moreIcon {
+            font-size: 19px;
+          }
+        }
+      }
+    }
+
+    .skeletonInfo {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 360px;
+
+      .sk {
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .skTitle {
+        height: 46px;
+        width: 72%;
+      }
+
+      .skMeta {
+        height: 18px;
+        width: 48%;
+      }
+
+      .skLine {
+        height: 14px;
+        width: 100%;
+
+        &.short {
+          width: 76%;
+        }
+      }
+
+      .skButtons {
+        display: flex;
+        gap: 12px;
+        margin-top: 6px;
+
+        .skBtn {
+          height: 44px;
+          width: 124px;
+        }
+      }
+    }
+  }
+}

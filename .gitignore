@@ -1,0 +1,13 @@
+node_modules/
+client/node_modules/
+api/node_modules/
+client/build/
+.vercel/
+.env
+.env.*
+!.env.example
+api/.env
+client/.env
+.DS_Store
+Thumbs.db
+*.log

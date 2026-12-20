@@ -1,0 +1,124 @@
+@use "../../app.scss" as *;
+
+.list {
+  width: 100%;
+  margin-top: 28px;
+  position: relative;
+
+  .listHeader {
+    padding: 0 50px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    @include mobile {
+      padding: 0 18px;
+    }
+
+    .accentBar {
+      width: 3px;
+      height: 18px;
+      border-radius: 2px;
+      background: var(--accent-gradient);
+    }
+
+    .listTitle {
+      font-family: var(--font-display);
+      color: var(--text-primary);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+
+      @include mobile {
+        font-size: 16px;
+      }
+    }
+
+    .listCount {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+  }
+
+  .wrapper {
+    position: relative;
+
+    &:hover .sliderArrow.visible {
+      opacity: 1;
+    }
+
+    .sliderArrow {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 48px;
+      border: none;
+      color: var(--text-primary);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, background 0.2s ease;
+
+      &.visible {
+        pointer-events: auto;
+      }
+
+      &:hover {
+        color: var(--accent-amber);
+      }
+
+      &.left {
+        left: 0;
+        background: linear-gradient(
+          to right,
+          rgba(6, 7, 10, 0.92) 0%,
+          transparent 100%
+        );
+      }
+
+      &.right {
+        right: 0;
+        background: linear-gradient(
+          to left,
+          rgba(6, 7, 10, 0.92) 0%,
+          transparent 100%
+        );
+      }
+
+      .arrowIcon {
+        font-size: 22px;
+      }
+
+      @include mobile {
+        display: none;
+      }
+    }
+
+    .container {
+      display: flex;
+      gap: 12px;
+      padding: 8px 50px 14px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      @include mobile {
+        padding: 6px 18px 12px;
+        gap: 10px;
+      }
+    }
+  }
+}

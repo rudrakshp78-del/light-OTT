@@ -1,0 +1,182 @@
+@use "../../app.scss" as *;
+
+.watch {
+  width: 100vw;
+  height: 100vh;
+  background-color: #000000;
+  position: relative;
+  overflow: hidden;
+
+  .topBar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.8) 0%,
+      transparent 100%
+    );
+
+    @include mobile {
+      padding: 14px 16px;
+    }
+
+    .backLink {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      @include glass(0.65, 12px);
+      transition: border-color 0.2s ease, background 0.2s ease;
+
+      &:hover {
+        border-color: var(--accent-amber);
+        background: rgba(255, 170, 59, 0.14);
+      }
+    }
+
+    .topRight {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+
+      .langSwitcher {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        @include glass(0.72, 12px);
+
+        .langIcon {
+          font-size: 17px;
+          color: var(--accent-amber);
+        }
+
+        select {
+          background: transparent;
+          border: none;
+          color: var(--text-primary);
+          font-size: 13px;
+          font-weight: 600;
+          cursor: pointer;
+
+          &:focus {
+            outline: none;
+          }
+
+          option {
+            background: #0e1118;
+            color: var(--text-primary);
+          }
+        }
+      }
+    }
+
+    .nowPlaying {
+      text-align: right;
+
+      .label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--accent-amber);
+        font-weight: 700;
+      }
+
+      h1 {
+        font-family: var(--font-display);
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+    }
+  }
+
+  &.youtubeMode {
+    display: flex;
+    flex-direction: column;
+    background: #06070a;
+
+    .topBar {
+      position: relative;
+      background: linear-gradient(
+        to bottom,
+        rgba(6, 7, 10, 0.96) 0%,
+        rgba(6, 7, 10, 0.8) 100%
+      );
+      border-bottom: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .iframeWrap {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      background: #000000;
+
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+        display: block;
+      }
+    }
+  }
+
+  .video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background-color: #000000;
+  }
+
+  .emptyPlayer {
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 40%, #141926 0%, #06070a 70%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+    padding: 24px;
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: 24px;
+    }
+
+    p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 380px;
+    }
+
+    .returnBtn {
+      margin-top: 8px;
+      padding: 10px 22px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-gradient);
+      color: #090b10;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+  }
+}

@@ -1,0 +1,54 @@
+@use "../../app.scss" as *;
+
+.footer {
+  margin-top: 56px;
+  border-top: 1px solid var(--border-subtle);
+  background: linear-gradient(to bottom, var(--bg-base), #040508);
+  padding: 36px 50px;
+
+  @include mobile {
+    padding: 28px 20px;
+  }
+
+  .footerInner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+
+      img {
+        height: 26px;
+        width: fit-content;
+      }
+
+      p {
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+    }
+
+    .footerLinks {
+      display: flex;
+      gap: 24px;
+      font-size: 13px;
+      color: var(--text-secondary);
+
+      a:hover {
+        color: var(--accent-amber);
+      }
+    }
+
+    .copy {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  }
+}

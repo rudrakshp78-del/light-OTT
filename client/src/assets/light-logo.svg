@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 56" width="210" height="56">
+  <defs>
+    <linearGradient id="lightTextGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff8e1" />
+      <stop offset="55%" stop-color="#ffbe55" />
+      <stop offset="100%" stop-color="#ff8c24" />
+    </linearGradient>
+    <linearGradient id="prismGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a" />
+      <stop offset="55%" stop-color="#ff9e2c" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <!-- Glowing play-beam prism mark -->
+  <g filter="url(#glow)">
+    <polygon points="10,12 42,28 10,44 17,28" fill="url(#prismGrad)" />
+  </g>
+  <!-- Wordmark -->
+  <text x="54" y="39" font-family="Roboto, Arial, sans-serif" font-size="34" font-weight="900" letter-spacing="4" fill="url(#lightTextGrad)">LIGHT</text>
+</svg>

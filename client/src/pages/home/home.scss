@@ -1,0 +1,98 @@
+@use "../../app.scss" as *;
+
+.home {
+  background-color: var(--bg-base);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+
+  .rowsSection {
+    position: relative;
+    z-index: 5;
+    margin-top: -64px;
+    flex: 1;
+
+    @include mobile {
+      margin-top: -32px;
+    }
+  }
+
+  .skeletonRows {
+    padding: 0 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-top: 24px;
+
+    @include mobile {
+      padding: 0 18px;
+    }
+
+    .skeletonRow {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+
+      .skRowTitle {
+        height: 20px;
+        width: 180px;
+        border-radius: 4px;
+        background: #141925;
+      }
+
+      .skRowCards {
+        display: flex;
+        gap: 12px;
+        overflow: hidden;
+
+        .skCard {
+          flex: 0 0 264px;
+          aspect-ratio: 16 / 9;
+          border-radius: var(--radius-md);
+          background: linear-gradient(
+            90deg,
+            #10141e 25%,
+            #192030 50%,
+            #10141e 75%
+          );
+          background-size: 200% 100%;
+          animation: lightShimmer 1.6s infinite linear;
+        }
+      }
+    }
+  }
+
+  .emptyState {
+    margin: 72px auto;
+    max-width: 460px;
+    padding: 36px 24px;
+    text-align: center;
+    border-radius: var(--radius-lg);
+    @include glass(0.65, 12px);
+
+    h3 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .clearFilterBtn {
+      margin-top: 18px;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--accent-gradient);
+      color: #090b10;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  }
+}

@@ -1,0 +1,170 @@
+@use "../../app.scss" as *;
+
+.listItem {
+  flex: 0 0 264px;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease,
+    box-shadow 0.25s ease;
+
+  @include mobile {
+    flex: 0 0 210px;
+  }
+
+  &.skeleton {
+    background: linear-gradient(90deg, #10141e 25%, #192030 50%, #10141e 75%);
+    background-size: 200% 100%;
+    animation: lightShimmer 1.6s infinite linear;
+    cursor: default;
+  }
+
+  img,
+  .trailer {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+
+  .trailer {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .imgFallback {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #182032 0%, #0e1118 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(
+      to top,
+      rgba(6, 7, 10, 0.92) 0%,
+      rgba(6, 7, 10, 0.35) 55%,
+      rgba(6, 7, 10, 0.15) 100%
+    );
+    opacity: 0;
+    transition: opacity 0.25s ease;
+
+    .topActions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+
+      .iconAction {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: rgba(6, 7, 10, 0.72);
+        color: var(--text-primary);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 0.15s ease, background 0.15s ease,
+          border-color 0.15s ease;
+
+        &:hover {
+          transform: scale(1.08);
+          border-color: var(--accent-amber);
+        }
+
+        &.play {
+          background: var(--accent-gradient);
+          border-color: transparent;
+          color: #090b10;
+        }
+
+        .actionIcon {
+          font-size: 20px;
+
+          &.small {
+            font-size: 17px;
+          }
+        }
+      }
+    }
+
+    .metaBlock {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      .cardTitle {
+        font-family: var(--font-display);
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text-primary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .metaLine {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+        color: #cbd5e1;
+
+        .ageBadge {
+          border: 1px solid rgba(255, 255, 255, 0.25);
+          padding: 0 4px;
+          border-radius: 3px;
+          font-weight: 600;
+        }
+
+        .genreText {
+          text-transform: capitalize;
+          color: #bae6fd;
+        }
+      }
+    }
+  }
+
+  &:hover,
+  &:focus-within {
+    transform: translateY(-4px) scale(1.03);
+    z-index: 10;
+    border-color: rgba(255, 190, 85, 0.45);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7),
+      0 0 0 1px rgba(255, 190, 85, 0.15);
+
+    img {
+      transform: scale(1.04);
+    }
+
+    .trailer {
+      opacity: 1;
+    }
+
+    .overlay {
+      opacity: 1;
+    }
+  }
+}
